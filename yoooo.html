@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Chat</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding-top: 40px;
+        }
+
+        .container {
+            width: 500px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        #chatBox {
+            height: 300px;
+            border: 1px solid #ddd;
+            padding: 10px;
+            overflow-y: auto;
+            background: #fafafa;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #0078d7;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #005fa3;
+        }
+
+        .message {
+            margin: 5px 0;
+            padding: 8px;
+            background: #e8f0fe;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Simple Username Chat</h2>
+
+    <label>Username</label>
+    <input type="text" id="username" placeholder="Enter username">
+
+    <div id="chatBox"></div>
+
+    <input type="text" id="message" placeholder="Type a message...">
+
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+function sendMessage() {
+    const username = document.getElementById("username").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!username || !message) {
+        alert("Enter a username and message.");
+        return;
+    }
+
+    const chatBox = document.getElementById("chatBox");
+
+    const msg = document.createElement("div");
+    msg.className = "message";
+    msg.innerHTML = "<strong>" + username + ":</strong> " + message;
+
+    chatBox.appendChild(msg);
+
+    document.getElementById("message").value = "";
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+</script>
+
+</body>
+</html>                           
